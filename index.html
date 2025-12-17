@@ -16,13 +16,43 @@
 
         <!-- Search Section -->
         <div class="search-container">
-            <input 
-                type="text" 
-                id="cityInput" 
-                placeholder="Enter city name..."
-                autocomplete="off"
-            >
+            <div class="search-input-wrapper">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name..."
+                    autocomplete="off"
+                >
+                <div id="autocompleteDropdown" class="autocomplete-dropdown hidden">
+                    <!-- Suggestions will be inserted here by JavaScript -->
+                </div>
+            </div>
             <button id="searchBtn">Search</button>
+            <button id="unitToggle" class="unit-toggle">°F</button>
+            <button id="locationBtn" class="location-btn" title="Use my location">📍</button>
+        </div>
+
+        <!-- Search History -->
+        <div id="searchHistory" class="search-history hidden">
+            <p class="history-label">Recent Searches:</p>
+            <div id="historyButtons" class="history-buttons">
+                <!-- History buttons will be inserted here by JavaScript -->
+            </div>
+            <button id="clearHistory" class="clear-history">Clear History</button>
+        </div>
+
+        <!-- Weather Background Test (for demo purposes) -->
+        <div class="bg-test-container">
+            <p class="bg-test-label">🎨 Test Backgrounds:</p>
+            <div class="bg-test-buttons">
+                <button onclick="updateBackgroundWeather('Clear')" class="bg-test-btn">☀️ Clear</button>
+                <button onclick="updateBackgroundWeather('Clouds')" class="bg-test-btn">☁️ Clouds</button>
+                <button onclick="updateBackgroundWeather('Rain')" class="bg-test-btn">🌧️ Rain</button>
+                <button onclick="updateBackgroundWeather('Drizzle')" class="bg-test-btn">🌦️ Drizzle</button>
+                <button onclick="updateBackgroundWeather('Thunderstorm')" class="bg-test-btn">⛈️ Storm</button>
+                <button onclick="updateBackgroundWeather('Snow')" class="bg-test-btn">❄️ Snow</button>
+                <button onclick="updateBackgroundWeather('Mist')" class="bg-test-btn">🌫️ Mist</button>
+            </div>
         </div>
 
         <!-- Error Message (hidden by default) -->
