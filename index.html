@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Weather Dashboard</h1>
+            <p class="subtitle">Get real-time weather for any city</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="cityInput" 
+                placeholder="Enter city name..."
+                autocomplete="off"
+            >
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <!-- Error Message (hidden by default) -->
+        <div id="errorMessage" class="error hidden">
+            City not found. Please try again.
+        </div>
+
+        <!-- Loading Spinner (hidden by default) -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Current Weather Section -->
+        <div id="currentWeather" class="current-weather hidden">
+            <div class="weather-header">
+                <div>
+                    <h2 id="cityName">City Name</h2>
+                    <p id="currentDate">Date</p>
+                </div>
+                <div class="weather-icon-large">
+                    <img id="weatherIcon" src="" alt="Weather icon">
+                </div>
+            </div>
+            
+            <div class="temperature-display">
+                <span id="temperature" class="temp-large">--</span>
+                <span class="temp-unit">°F</span>
+            </div>
+            
+            <p id="weatherDescription" class="weather-desc">Description</p>
+            
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-label">Feels Like</span>
+                    <span id="feelsLike" class="detail-value">--°F</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Humidity</span>
+                    <span id="humidity" class="detail-value">--%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Wind Speed</span>
+                    <span id="windSpeed" class="detail-value">-- mph</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Pressure</span>
+                    <span id="pressure" class="detail-value">-- hPa</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast Section -->
+        <div id="forecast" class="forecast-container hidden">
+            <h3>5-Day Forecast</h3>
+            <div id="forecastCards" class="forecast-cards">
+                <!-- Forecast cards will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
